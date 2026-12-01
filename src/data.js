@@ -71,6 +71,6 @@ export const wedding = {
     "show_promo": false
   }
 }
-export const music = "/audio/Zariya (mp3cut.net).mp3"
+export const music = "/audio/Thousand_years_instrument.mp3"
 // RSVP replies open WhatsApp with this number (country code + number, no "+" or spaces).
 export const RSVP_WHATSAPP = '919911838472'
