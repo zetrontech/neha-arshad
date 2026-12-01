@@ -1,0 +1,61 @@
+// Everything the invitation shows comes from this object — edit it to make a new invitation.
+export const wedding = {
+  "id": "b7e4c1d2-5a93-4f0e-9c61-2d8a7f3e15aa",
+  "user_id": "",
+  "slug": "neha-arshad",
+  "template_id": "celestialveil",
+  "bride_name": "Neha",
+  "groom_name": "Mohd Arshad",
+  "event_date": "2026-12-15T17:00:00+05:30",
+  "venue_name": "Lekha Farm House",
+  "venue_address": "Near CNG Pump, Banthla, Ghaziabad Road, U.P.",
+  "venue_lat": null,
+  "venue_lng": null,
+  "story": null,
+  "hero_image_url": null,
+  "status": "published",
+  "published_at": "2026-12-01T00:00:00Z",
+  "visit_count": 0,
+  "created_at": "2026-12-01T00:00:00Z",
+  "updated_at": "2026-12-01T00:00:00Z",
+  "custom_config": {
+    "occasion_type": "wedding",
+    "ceremony_label": "Wedding & Dawat-e-Walima",
+    "ceremony_heading": "نِكَاح وَوَلِيمَة",
+    "envelope_subtitle": "Nikah & Dawat-e-Walima Invitation",
+    "swap_names": false,
+    "names_joiner": "with",
+    "bride_parents": "Mohd. Tofiq",
+    "bride_grandparents": "",
+    "bride_house": "Behta Hajipur, Loni, Ghaziabad",
+    "groom_parents": "Mohd Shahbuddin (Bhoore)",
+    "groom_grandparents": "",
+    "groom_house": "Bhoorbaraal, Meerut",
+    "show_bismillah": true,
+    "bismillah_meaning": "In the name of Allah, the Most Beneficent, the Most Merciful.",
+    "host_page": true,
+    "host_label": "A cordial invitation from",
+    "hosted_by": "Mohd. Tofiq Alvi & Family",
+    "footer_names": "Neha & Arshad",
+    "host_intro": "Mr. & Mrs. Alvi, with hearts full of joy and gratitude, cordially invite you and your family on the auspicious occasion of the Wedding Ceremony & Dawat-e-Walima of their beloved daughter. Your prayers, blessings and gracious presence will make this day truly memorable.",
+    "welcome_label": "With Joy & Gratitude",
+    "verse_arabic": "وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً",
+    "verse_text": "And He placed between you love, affection and mercy.",
+    "verse_ref": "Surah Ar-Rum · 30:21",
+    "venue_maps_url": "https://maps.app.goo.gl/9imdFE44DdqwanV5A",
+    "event_end_date": "2026-12-15T21:00:00+05:30",
+    "schedule": [
+      { "label": "Reception of Baraat", "time": "5:00 PM" },
+      { "label": "Dinner", "time": "6:00 PM" },
+      { "label": "Rukhsati", "time": "9:00 PM" }
+    ],
+    "countdown_label": "Counting down to the Wedding",
+    "show_album": false,
+    "show_story": false,
+    "show_rsvp": true,
+    "show_promo": false
+  }
+}
+export const music = "/audio/Zariya (mp3cut.net).mp3"
+// RSVP replies open WhatsApp with this number (country code + number, no "+" or spaces).
+export const RSVP_WHATSAPP = '919911838472'
