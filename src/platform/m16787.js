@@ -1328,8 +1328,13 @@ function V({
   calendarFile: $,
   schedule: sc,
   qr: qr,
+  couples: cp,
+  couplesNote: cn,
+  whenText: wt,
 }) {
-  let z = { timeZone: 'Asia/Kolkata' },
+  let hs = Array.isArray(sc) && sc.length > 0,
+    cm = hs || (Array.isArray(cp) && cp.length > 0),
+    z = { timeZone: 'Asia/Kolkata' },
     T = (e) =>
       e.toLocaleTimeString('en-US', { ...z, hour: 'numeric', minute: '2-digit', hour12: !0 }).toUpperCase(),
     C = d ? (0, l.parseEventDate)(d) : null,
@@ -1363,7 +1368,7 @@ function V({
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
-          gap: 0.02 * e,
+          gap: (cm ? 0.011 : 0.02) * e,
           textAlign: 'center',
         },
         children: [
@@ -1394,6 +1399,36 @@ function V({
                 children: a,
               }),
           (0, t.jsx)(W, { width: 0.28 * e }),
+          Array.isArray(cp) &&
+            cp.length > 0 &&
+            (0, t.jsxs)('div', {
+              style: { display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 0.004 * e, margin: 0 },
+              children: [
+                (0, t.jsx)('p', { style: H(0.021 * e, f, '.3em'), children: 'In honour of' }),
+                ...cp.map((c, ix) =>
+                  (0, t.jsxs)(
+                    'div',
+                    {
+                      style: { display: 'flex', flexDirection: 'column', alignItems: 'center', marginTop: ix ? 0.008 * e : 0 },
+                      children: [
+                        (0, t.jsx)('p', { style: { fontFamily: j, fontSize: 0.064 * e, color: g, margin: 0, lineHeight: 1.1 }, children: c.groom }),
+                        (0, t.jsx)('p', { style: { ...H(0.017 * e, h, '.3em'), lineHeight: 1.2 }, children: 'with' }),
+                        (0, t.jsx)('p', { style: { fontFamily: j, fontSize: 0.064 * e, color: g, margin: 0, lineHeight: 1.1 }, children: c.bride }),
+                      ],
+                    },
+                    ix,
+                  ),
+                ),
+                cn && (0, t.jsx)('p', { style: { ...H(0.019 * e, f, '.14em'), lineHeight: 1.7, marginTop: 0.008 * e, textTransform: 'none' }, children: cn }),
+              ],
+            }),
+          wt &&
+            (0, t.jsxs)(t.Fragment, {
+              children: [
+                (0, t.jsx)('p', { style: { ...H(0.024 * e, g, '.18em', 700), lineHeight: 1.6, whiteSpace: 'pre-line' }, children: wt }),
+                (0, t.jsx)(W, { width: 0.22 * e, style: { margin: 0 } }),
+              ],
+            }),
           C &&
             (0, t.jsxs)(t.Fragment, {
               children: [
@@ -1405,7 +1440,7 @@ function V({
                   style: {
                     fontFamily: b,
                     fontWeight: 400,
-                    fontSize: 0.19 * e,
+                    fontSize: (hs ? 0.14 : 0.19) * e,
                     color: g,
                     margin: `${-(0.012 * e)}px 0`,
                     lineHeight: 1,
@@ -1414,7 +1449,7 @@ function V({
                   children: I,
                 }),
                 (0, t.jsx)('p', { style: H(0.026 * e, g, '.36em', 700), children: D }),
-                (0, t.jsx)('div', {
+                !hs && (0, t.jsx)('div', {
                   'aria-hidden': !0,
                   style: {
                     width: 1,
@@ -1423,7 +1458,7 @@ function V({
                     margin: `${0.012 * e}px 0`,
                   },
                 }),
-                (0, t.jsx)('p', {
+                !hs && (0, t.jsx)('p', {
                   style: {
                     fontFamily: b,
                     fontWeight: 400,
@@ -1441,7 +1476,7 @@ function V({
                 Array.isArray(sc) &&
                   sc.length > 0 &&
                   (0, t.jsx)('div', {
-                    style: { marginTop: 0.018 * e, display: 'grid', gap: 0.012 * e, width: 'min(100%, ' + 0.74 * e + 'px)' },
+                    style: { marginTop: 0.006 * e, display: 'grid', gap: 0.008 * e, width: 'min(100%, ' + 0.74 * e + 'px)' },
                     children: sc.map((it, ix) =>
                       (0, t.jsxs)(
                         'div',
@@ -1457,7 +1492,7 @@ function V({
                       ),
                     ),
                   }),
-                (0, t.jsx)(W, { width: 0.22 * e, style: { margin: `${0.012 * e}px auto` } }),
+                (0, t.jsx)(W, { width: 0.22 * e, style: { margin: `${(cm ? 0.004 : 0.012) * e}px auto` } }),
               ],
             }),
           (0, t.jsx)('p', { style: H(0.024 * e, h, '.36em', 700), children: 'Venue' }),
@@ -1485,7 +1520,7 @@ function V({
             }),
           qr &&
             (0, t.jsxs)('div', {
-              style: { display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 0.04 * e, marginTop: 0.012 * e },
+              style: { display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 0.04 * e, marginTop: (cm ? 0.004 : 0.012) * e },
               children: [
                 (0, t.jsx)('a', {
                   href: S || void 0,
@@ -1496,7 +1531,7 @@ function V({
                   children: (0, t.jsx)('img', {
                     src: qr,
                     alt: 'QR code for the venue location',
-                    style: { width: 0.17 * e, height: 0.17 * e, display: 'block', borderRadius: 6, border: `1px solid ${h}`, boxShadow: `0 0 14px ${h}33` },
+                    style: { width: (cm ? 0.15 : 0.17) * e, height: (cm ? 0.15 : 0.17) * e, display: 'block', borderRadius: 6, border: `1px solid ${h}`, boxShadow: `0 0 14px ${h}33` },
                   }),
                 }),
                 (0, t.jsxs)('div', {
@@ -1518,7 +1553,7 @@ function V({
             }),
           k &&
             (0, t.jsx)('div', {
-              style: { marginTop: 0.016 * e },
+              style: { marginTop: (cm ? 0.002 : 0.016) * e },
               children: (0, t.jsx)(r.AddToCalendar, {
                 event: k,
                 fileName: $.toLowerCase().replace(/[^a-z0-9]+/g, '-') || 'invitation',
@@ -2118,7 +2153,7 @@ function K({ wedding: e, photos: n, isGuest: p, ready: F }) {
                       margin: 0,
                       lineHeight: 1.1,
                     },
-                    children: [et.label, ' to Follow'],
+                    children: X.reception_hero_note?.trim() || [et.label, ' to Follow'],
                   }),
                 (0, t.jsx)('div', { style: tl(1.2), children: (0, t.jsx)(W, { width: 0.3 * tt }) }),
               ],
@@ -2154,14 +2189,19 @@ function K({ wedding: e, photos: n, isGuest: p, ready: F }) {
           headingSize: to,
           label: et.label,
           heading: eN,
-          date: et.date,
+          date: X.reception_when ? null : et.date,
           endDate: et.endDate,
+          whenText: X.reception_when,
           venue: et.venue,
           address: et.address,
           mapsUrl: et.mapsUrl || eD(et.venue, et.address),
           mapsLabel: X.venue_cta_label?.trim() || 'View Location →',
           calendarEvent: eP,
           calendarFile: et.label,
+          schedule: X.reception_schedule,
+          qr: X.reception_qr,
+          couples: X.reception_couples,
+          couplesNote: X.reception_couples_note,
         }),
       !1 !== X.show_countdown &&
         (0, t.jsx)(A, {
