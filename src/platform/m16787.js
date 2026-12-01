@@ -1327,6 +1327,7 @@ function V({
   calendarEvent: k,
   calendarFile: $,
   schedule: sc,
+  qr: qr,
 }) {
   let z = { timeZone: 'Asia/Kolkata' },
     T = (e) =>
@@ -1468,6 +1469,7 @@ function V({
               children: y,
             }),
           S &&
+            !qr &&
             (0, t.jsx)('a', {
               href: S,
               target: '_blank',
@@ -1480,6 +1482,39 @@ function V({
                 textUnderlineOffset: 5,
               },
               children: _,
+            }),
+          qr &&
+            (0, t.jsxs)('div', {
+              style: { display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 0.04 * e, marginTop: 0.012 * e },
+              children: [
+                (0, t.jsx)('a', {
+                  href: S || void 0,
+                  target: '_blank',
+                  rel: 'noopener noreferrer',
+                  onClick: (e) => e.stopPropagation(),
+                  'aria-label': 'Scan or tap for the venue location',
+                  children: (0, t.jsx)('img', {
+                    src: qr,
+                    alt: 'QR code for the venue location',
+                    style: { width: 0.17 * e, height: 0.17 * e, display: 'block', borderRadius: 6, border: `1px solid ${h}`, boxShadow: `0 0 14px ${h}33` },
+                  }),
+                }),
+                (0, t.jsxs)('div', {
+                  style: { display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 0.012 * e, textAlign: 'left' },
+                  children: [
+                    (0, t.jsx)('span', { style: { ...H(0.019 * e, f, '.22em'), paddingLeft: 0 }, children: 'Scan for location' }),
+                    S &&
+                      (0, t.jsx)('a', {
+                        href: S,
+                        target: '_blank',
+                        rel: 'noopener noreferrer',
+                        onClick: (e) => e.stopPropagation(),
+                        style: { ...H(0.022 * e, m, '.22em', 700), paddingLeft: 0, textDecoration: 'underline', textDecorationColor: `${h}99`, textUnderlineOffset: 5 },
+                        children: _,
+                      }),
+                  ],
+                }),
+              ],
             }),
           k &&
             (0, t.jsx)('div', {
@@ -2103,6 +2138,7 @@ function K({ wedding: e, photos: n, isGuest: p, ready: F }) {
         timeOverride: X.time_subtitle?.trim(),
         timeCaption: X.time_label?.trim(),
         schedule: X.schedule,
+        qr: X.venue_qr,
         venue: e.venue_name,
         address: e.venue_address,
         mapsUrl: eA,

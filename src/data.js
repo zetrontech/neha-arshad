@@ -42,7 +42,8 @@ export const wedding = {
     "verse_arabic": "وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً",
     "verse_text": "And He placed between you love, affection and mercy.",
     "verse_ref": "Surah Ar-Rum · 30:21",
-    "venue_maps_url": "https://maps.app.goo.gl/9imdFE44DdqwanV5A",
+    "venue_maps_url": "https://www.google.com/maps/search/?api=1&query=Lekha+Farm%2C+Village+Banthla%2C+Near+CNG+Pump%2C+Loni%2C+Ghaziabad%2C+Uttar+Pradesh",
+    "venue_qr": "/images/location-qr.png",
     "event_end_date": "2026-12-15T21:00:00+05:30",
     "schedule": [
       { "label": "Reception of Baraat", "time": "5:00 PM" },
